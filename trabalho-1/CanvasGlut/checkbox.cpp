@@ -12,17 +12,17 @@ Checkbox::Checkbox(int _x, int _y, const char* _texto) {
 }
 
 void Checkbox::desenharCheckbox() {
-    CV::color(0.29, 0.40, 0.83); // Cor da borda
+    CV::color(0.23f, 0.51f, 0.96f); // Cor da borda
     CV::rect(x, y, x + tamanho, y + tamanho);
 
     if (marcado) { // se tiver marcado desenha o check.
-        CV::color(0.70, 0.75, 0.94); // cor a ser pintado
+        CV::color(0.86f, 0.92f, 0.99f); // cor a ser pintado
         CV::rectFill(x + 3, y + 3, x + tamanho - 3, y + tamanho - 3);
     }
 
     // escreve ao lado do checkbox
-    CV::color(0, 0, 0); // cor do texto 
-    CV::text(x + tamanho + 10, y + 12, texto);
+    CV::color(0.86f, 0.92f, 0.99f); // cor do texto 
+    CV::text(x - 10, y + 50, texto);
 }
 
 bool Checkbox::colidiu(int mouseX, int mouseY) {

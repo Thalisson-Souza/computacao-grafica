@@ -12,12 +12,12 @@ Slider::Slider(int _x, int _y, int _largura) {
 }
 
 void Slider::desenharSlider() {
-    CV::color(0.29f, 0.40f, 0.83f);
+    CV::color(0.23f, 0.51f, 0.96f); // cor da barra do slider
     CV::rectFill(x, y, x + largura, y + ALTURA_BARRA);
 
     int posicaoX = x + valor * largura;
 
-    CV::color(0.70, 0.75, 0.94);
+	CV::color(0.86f, 0.92f, 0.99f); // cor da bolinha do slider
     CV::circleFill(posicaoX, y + OFFSET_Y_BOTAO, RAIO_BOTAO, SEGMENTOS_CIRCULO);
 
     int valorPorcentagem = (int)(valor * 100.0f);
@@ -25,7 +25,7 @@ void Slider::desenharSlider() {
     char texto[30];
     sprintf_s(texto, "%d%%", valorPorcentagem);
 
-    CV::color(0, 0, 0);
+	CV::color(0.86f, 0.92f, 0.99f); // cor do texto do slider
     CV::text(x + largura + 20, y, texto);
 }
 

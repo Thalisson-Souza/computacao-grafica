@@ -14,15 +14,15 @@ Botao::Botao(int _x, int _y, int _largura, int _altura, const char* _txtMostrar,
 }
 
 void Botao::desenhaBotao() {
-    CV::color(0.29, 0.40, 0.83);
+	CV::color(0.23f, 0.51f, 0.96f); // cor do fundo
     CV::rectFill(x, y, x + largura, y + altura); // Fundo
 
-    CV::color(0.70, 0.75, 0.94); // cor do contorno
+    CV::color(0.86f, 0.92f, 0.99f); // cor do contorno
     CV::rect(x, y, x + largura, y + altura);   // contorno
 
     // Define qual texto
-    int textoX = x + 10;
-    int textoY = y + 10;
+    int textoX = x + 20;
+    int textoY = y + 20;
     if (ativo) {
         CV::text(textoX, textoY, textoOcultar);
     }

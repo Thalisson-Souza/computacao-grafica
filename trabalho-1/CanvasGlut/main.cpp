@@ -34,14 +34,17 @@
 //largura e altura inicial da tela . Alteram com o redimensionamento de tela.
 int screenWidth = 1000, screenHeight = 750;
 
+// largura e altura - controles.
+int screenWidthControle = 1000, screenHeightControle = 150;
+
 
 int opcao  = 50;//variavel global para selecao do que sera exibido na canvas.
 int mouseX, mouseY; //variaveis globais do mouse para poder exibir dentro da render().
 
 int BOTAO_IMG_X = 15;
-int BOTAO_IMG_Y = 15;
-int BOTAO_IMG_LARGURA = 160;
-int BOTAO_IMG_ALTURA = 30;
+int BOTAO_IMG_Y = 635;
+int BOTAO_IMG_LARGURA = 180;
+int BOTAO_IMG_ALTURA = 50;
 
 
 Slider* meuSlider;
@@ -56,6 +59,16 @@ Bmp* imagem1;
 void render()
 {
 	CV::translate(0, 0);
+
+	// desenho de fundo 
+	CV::color(0.066f, 0.094f, 0.152f);
+	CV::rectFill(0, 0, screenWidth, screenHeight);
+
+	// desenha de fundo area de botoes,checkbox,slider..;
+	CV::color(0.121f, 0.160f, 0.215f);
+	CV::rectFill(0, 600, screenWidthControle, screenHeightControle);
+
+	CV::color(0.290f, 0.333f, 0.407f);
 
 	meuBotao->desenhaBotao();
 	meuSlider->desenharSlider();
@@ -128,11 +141,11 @@ void mouse(int button, int state, int wheel, int direction, int x, int y)
 int main(void)
 {
 
-   CV::init(&screenWidth, &screenHeight, "Titulo da Janela: Canvas 2D - Pressione 1, 2, 3");
+   CV::init(&screenWidth, &screenHeight, "Thalisson Souza - GUI");
 
    meuBotao = new Botao(BOTAO_IMG_X, BOTAO_IMG_Y, BOTAO_IMG_LARGURA, BOTAO_IMG_ALTURA, "Mostrar Imagem", "Ocultar Imagem");
    meuSlider = new Slider(720, 650, 210);
-   minhaCheckbox = new Checkbox(15, 120, "Ativar Efeito Especial");
+   minhaCheckbox = new Checkbox(650, 635, "Checkbox");
 
    imagem1 = new Bmp(".\\images\\img4.bmp");
    imagem1->convertBGRtoRGB();
