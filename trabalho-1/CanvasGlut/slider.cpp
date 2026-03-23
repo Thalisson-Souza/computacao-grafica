@@ -12,7 +12,7 @@ Slider::Slider(int _x, int _y, int _largura) {
 }
 
 void Slider::desenharSlider() {
-    CV::color(0.29, 0.40, 0.83);
+    CV::color(0.29f, 0.40f, 0.83f);
     CV::rectFill(x, y, x + largura, y + ALTURA_BARRA);
 
     int posicaoX = x + valor * largura;
@@ -23,10 +23,10 @@ void Slider::desenharSlider() {
     int valorPorcentagem = (int)(valor * 100.0f);
 
     char texto[30];
-    sprintf_s(texto, "Valor: %d%%", valorPorcentagem);
+    sprintf_s(texto, "%d%%", valorPorcentagem);
 
     CV::color(0, 0, 0);
-    CV::text(x, y + OFFSET_Y_TEXTO, texto);
+    CV::text(x + largura + 20, y, texto);
 }
 
 

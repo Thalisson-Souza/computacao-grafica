@@ -32,7 +32,7 @@
 #pragma warning(disable:4996)
 
 //largura e altura inicial da tela . Alteram com o redimensionamento de tela.
-int screenWidth = 500, screenHeight = 500;
+int screenWidth = 1000, screenHeight = 750;
 
 
 int opcao  = 50;//variavel global para selecao do que sera exibido na canvas.
@@ -131,8 +131,7 @@ int main(void)
    CV::init(&screenWidth, &screenHeight, "Titulo da Janela: Canvas 2D - Pressione 1, 2, 3");
 
    meuBotao = new Botao(BOTAO_IMG_X, BOTAO_IMG_Y, BOTAO_IMG_LARGURA, BOTAO_IMG_ALTURA, "Mostrar Imagem", "Ocultar Imagem");
-   meuSlider = new Slider(15, 80, 160);
-
+   meuSlider = new Slider(720, 650, 210);
    minhaCheckbox = new Checkbox(15, 120, "Ativar Efeito Especial");
 
    imagem1 = new Bmp(".\\images\\img4.bmp");
