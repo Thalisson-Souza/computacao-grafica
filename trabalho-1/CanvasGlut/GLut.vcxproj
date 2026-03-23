@@ -169,7 +169,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\15_GL_texture\Texture\bmp.cpp" />
+    <ClCompile Include="bmp.cpp" />
     <ClCompile Include="botao.cpp" />
     <ClCompile Include="checkbox.cpp" />
     <ClCompile Include="gl_canvas2d.cpp" />
