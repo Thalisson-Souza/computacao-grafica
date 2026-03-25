@@ -46,3 +46,18 @@ void Retangulo::finalizarDesenho(float mouseX, float mouseY) {
 		desenhando = false;
 	}
 }
+
+
+void Retangulo::tratarCliqueMouse(int button, int state, int mouseX, int mouseY, bool ativo) {
+	if (!ativo) return;
+	
+	if (button == 0 && state == 0 && mouseY < 600) {  // clicou
+		iniciarDesenho(mouseX, mouseY);
+	}
+	else if (button == -2 && state == -2) { // arrastando
+		atualizarDesenho(mouseX, mouseY);
+	}
+	else if (button == 0 && state == 1) { // soltou
+		finalizarDesenho(mouseX, mouseY);
+	}
+}

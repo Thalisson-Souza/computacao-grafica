@@ -1,16 +1,5 @@
-/*********************************************************************
-// Canvas para desenho, criada sobre a API OpenGL. Nao eh necessario conhecimentos de OpenGL para usar.
-//  Autor: Cesar Tadeu Pozzer
-//         08/2025
-//
-//  Pode ser utilizada para fazer desenhos, animacoes, e jogos simples.
-//  Tem tratamento de mouse e teclado
-//  Estude o OpenGL antes de tentar compreender o arquivo gl_canvas.cpp
-//
-//  Versao 2.1
-//
+
 //  Instruções:
-//	  Para alterar a animacao, digite numeros entre 1 e 3
 //    Programa cheio de numeros magicos. Nao use isso nunca.
 // *********************************************************************/
 
@@ -63,28 +52,32 @@ Bmp* imagem1;
 Retangulo* meuRetangulo;
 Botao* botaoRetangulo;
 
+void desenhaFundoTela() {
+	// desenho de fundo da interface, cor azul escura
+	CV::color(0.066f, 0.094f, 0.152f);
+	CV::rectFill(0, 0, screenWidth, screenHeight);
+}
+
+void desenhaFundoControles() {
+	// desenha de fundo area de botoes,checkbox,slider..;
+	CV::color(0.121f, 0.160f, 0.215f);
+	CV::rectFill(0, 600, screenWidthControle, screenHeightControle);
+}
+
 //funcao chamada continuamente. Deve-se controlar o que desenhar por meio de variaveis globais
 //Todos os comandos para desenho na canvas devem ser chamados dentro da render().
 //Deve-se manter essa função com poucas linhas de codigo.
 void render()
 {
-	CV::translate(0, 0);
-
-	// desenho de fundo 
-	CV::color(0.066f, 0.094f, 0.152f);
-	CV::rectFill(0, 0, screenWidth, screenHeight);
-
-	// desenha de fundo area de botoes,checkbox,slider..;
-	CV::color(0.121f, 0.160f, 0.215f);
-	CV::rectFill(0, 600, screenWidthControle, screenHeightControle);
+	desenhaFundoTela();
+	desenhaFundoControles();
 
 	CV::color(0.290f, 0.333f, 0.407f);
-
 	botaoRetangulo->desenhaBotao();
-
 	botaoImagem->desenhaBotao();
 	meuSlider->desenharSlider();
 	minhaCheckbox->desenharCheckbox();
+
 
 	if (botaoImagem->ativo && imagem1 != NULL) {
         float centroX = (screenWidth - imagem1->getWidth()) / 2.0f;
@@ -134,25 +127,16 @@ void mouse(int button, int state, int wheel, int direction, int x, int y)
 
    printf("\nmouse %d %d %d %d %d %d", button, state, wheel, direction,  x, y);
 
+   // componentes processam seus próprios mouses cliques
    minhaCheckbox->mouse(button, state, x, y);
    botaoImagem->mouse(button, state, x, y);
-
    botaoRetangulo->mouse(button, state, x, y);
-
    meuSlider->mouse(button, state, x, y);
 
-   if (botaoRetangulo->ativo){
-	   // não deixa começar desenho em cima quadro de botoões y < 600
-	   if (button == 0 && state == 0 && y < 600) {  // clicou
- 		   meuRetangulo->iniciarDesenho(x, y); 
-	   }
-	   else if (button == -2 && state == -2) { // arrastando
-		   meuRetangulo->atualizarDesenho(x, y);
-	   }
-	   else if (button == 0 && state == 1) { // soltou clique
-		   meuRetangulo->finalizarDesenho(x, y);
-	   }
+   if (meuRetangulo != NULL) {
+	   meuRetangulo->tratarCliqueMouse(button, state, x, y, botaoRetangulo->ativo);
    }
+
    
 }
 

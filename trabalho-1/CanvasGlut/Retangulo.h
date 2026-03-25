@@ -18,6 +18,8 @@ public:
 	void iniciarDesenho(float mouseX, float mouseY);
 	void atualizarDesenho(float mouseX, float mouseY);
 	void finalizarDesenho(float mouseX, float mouseY);
+
+	void tratarCliqueMouse(int button, int state, int mouseX, int mouseY, bool ativo);
 };
 
 
