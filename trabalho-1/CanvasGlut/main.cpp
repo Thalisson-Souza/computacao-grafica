@@ -27,6 +27,7 @@
 #include "Botao.h"
 #include "Checkbox.h"
 
+#include "Retangulo.h"
 
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:4996)
@@ -41,17 +42,26 @@ int screenWidthControle = 1000, screenHeightControle = 150;
 int opcao  = 50;//variavel global para selecao do que sera exibido na canvas.
 int mouseX, mouseY; //variaveis globais do mouse para poder exibir dentro da render().
 
+// Config do tamanho do botao de mostrar imagem
 int BOTAO_IMG_X = 15;
 int BOTAO_IMG_Y = 635;
 int BOTAO_IMG_LARGURA = 180;
 int BOTAO_IMG_ALTURA = 50;
 
+// config do tam do botao do retangulo
+int BOTAO_RET_X = 220;
+int BOTAO_RET_Y = 635;
+int BOTAO_RET_LARGURA = 270;
+int BOTAO_RET_ALTURA = 50;
+
 
 Slider* meuSlider;
-Botao* meuBotao;
+Botao* botaoImagem;
 Checkbox* minhaCheckbox;
 Bmp* imagem1;
 
+Retangulo* meuRetangulo;
+Botao* botaoRetangulo;
 
 //funcao chamada continuamente. Deve-se controlar o que desenhar por meio de variaveis globais
 //Todos os comandos para desenho na canvas devem ser chamados dentro da render().
@@ -70,16 +80,23 @@ void render()
 
 	CV::color(0.290f, 0.333f, 0.407f);
 
-	meuBotao->desenhaBotao();
+	botaoRetangulo->desenhaBotao();
+
+	botaoImagem->desenhaBotao();
 	meuSlider->desenharSlider();
 	minhaCheckbox->desenharCheckbox();
 
-	if (meuBotao->ativo && imagem1 != NULL) {
+	if (botaoImagem->ativo && imagem1 != NULL) {
         float centroX = (screenWidth - imagem1->getWidth()) / 2.0f;
         float centroY = (screenHeight - imagem1->getHeight()) / 2.0f;
         CV::translate(centroX, centroY);
 
         imagem1->render();
+	}
+
+
+	if (botaoRetangulo->ativo && meuRetangulo != NULL) {
+		meuRetangulo->desenha();
 	}
 
    Sleep(10); //nao eh controle de FPS. Somente um limitador de FPS.
@@ -118,23 +135,24 @@ void mouse(int button, int state, int wheel, int direction, int x, int y)
    printf("\nmouse %d %d %d %d %d %d", button, state, wheel, direction,  x, y);
 
    minhaCheckbox->mouse(button, state, x, y);
-   meuBotao->mouse(button, state, x, y);
+   botaoImagem->mouse(button, state, x, y);
+
+   botaoRetangulo->mouse(button, state, x, y);
 
    meuSlider->mouse(button, state, x, y);
 
-   //if (state == 0) { //clicou
-   //    if( meuSlider->clicouSlider(x, y) ) {
-   //        meuSlider->arrastando = true;
-	  // }
-   //}
-
-   //if (state == 1) { //liberou
-	  // meuSlider->arrastando = false;
-   //}
-
-   //if (meuSlider->arrastando) {
-	  // meuSlider->atualizar(x);
-   //}
+   if (botaoRetangulo->ativo){
+	   // não deixa começar desenho em cima quadro de botoões y < 600
+	   if (button == 0 && state == 0 && y < 600) {  // clicou
+ 		   meuRetangulo->iniciarDesenho(x, y); 
+	   }
+	   else if (button == -2 && state == -2) { // arrastando
+		   meuRetangulo->atualizarDesenho(x, y);
+	   }
+	   else if (button == 0 && state == 1) { // soltou clique
+		   meuRetangulo->finalizarDesenho(x, y);
+	   }
+   }
    
 }
 
@@ -143,9 +161,14 @@ int main(void)
 
    CV::init(&screenWidth, &screenHeight, "Thalisson Souza - GUI");
 
-   meuBotao = new Botao(BOTAO_IMG_X, BOTAO_IMG_Y, BOTAO_IMG_LARGURA, BOTAO_IMG_ALTURA, "Mostrar Imagem", "Ocultar Imagem");
+   botaoImagem = new Botao(BOTAO_IMG_X, BOTAO_IMG_Y, BOTAO_IMG_LARGURA, BOTAO_IMG_ALTURA, "Mostrar Imagem", "Ocultar Imagem");
+
+   botaoRetangulo = new Botao(BOTAO_RET_X, BOTAO_RET_Y, BOTAO_RET_LARGURA, BOTAO_RET_ALTURA, "desenhar retangulo: OFF", "desenhar retangulo: ON");
+
    meuSlider = new Slider(720, 650, 210);
    minhaCheckbox = new Checkbox(650, 635, "Checkbox");
+
+   meuRetangulo = new Retangulo(-1, -1, -1, -1);
 
    imagem1 = new Bmp(".\\images\\img4.bmp");
    imagem1->convertBGRtoRGB();

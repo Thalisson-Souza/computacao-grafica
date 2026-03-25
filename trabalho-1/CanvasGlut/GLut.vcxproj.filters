@@ -22,6 +22,9 @@
     <Filter Include="src\ui-components">
       <UniqueIdentifier>{8a0a38e3-5560-4c17-a4d1-e85dda03e1ef}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\shapes">
+      <UniqueIdentifier>{3a695acb-8a96-4cd3-a937-7395766a4796}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -42,6 +45,9 @@
     <ClCompile Include="bmp.cpp">
       <Filter>src\utils</Filter>
     </ClCompile>
+    <ClCompile Include="retangulo.cpp">
+      <Filter>src\shapes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Botao.h">
@@ -60,6 +66,9 @@
       <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Bmp.h">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="Retangulo.h">
       <Filter>include</Filter>
     </ClInclude>
   </ItemGroup>

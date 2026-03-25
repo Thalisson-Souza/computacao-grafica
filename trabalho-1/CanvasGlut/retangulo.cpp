@@ -1,0 +1,48 @@
+#include "Retangulo.h"
+#include "gl_canvas2d.h" 
+#include <stdio.h> 
+
+
+Retangulo::Retangulo(float x1, float y1, float x2, float y2) {
+	this->x1 = x1;
+	this->y1 = y1;
+	this->x2 = x2;
+	this->y2 = y2;
+}
+
+
+
+void Retangulo::desenha() {
+	if(desenhando){
+		CV::color(1.0f, 0.0f, 0.0f);
+	}
+	else {
+		CV::color(0.86f, 0.92f, 0.99f); // cor do contorno
+	}
+		CV::rect(x1, y1, x2, y2);   // contorno
+}
+
+
+void Retangulo::iniciarDesenho(float mouseX, float mouseY) {
+	x1 = mouseX;
+	y1 = mouseY;
+	x2 = mouseX;
+	y2 = mouseY;
+	desenhando = true;
+}
+
+
+void Retangulo::atualizarDesenho(float mouseX, float mouseY) {
+	if (desenhando) {
+		x2 = mouseX;
+		y2 = mouseY;
+	}
+}
+
+void Retangulo::finalizarDesenho(float mouseX, float mouseY) {
+	if (desenhando) {
+		x2 = mouseX;
+		y2 = mouseY;
+		desenhando = false;
+	}
+}
