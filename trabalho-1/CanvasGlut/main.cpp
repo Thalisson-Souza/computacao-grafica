@@ -48,6 +48,12 @@ Slider* meuSlider;
 Botao* botaoImagem;
 Checkbox* minhaCheckbox;
 Bmp* imagem1;
+float posImagemX = 200.0f;
+float posImagemY = 200.0f;
+bool arrastandoImagem = false;
+float arrastoX = 0.0f;
+float arrastoY = 0.0f;
+
 
 Retangulo* meuRetangulo;
 Botao* botaoRetangulo;
@@ -80,11 +86,13 @@ void render()
 
 
 	if (botaoImagem->ativo && imagem1 != NULL) {
-        float centroX = (screenWidth - imagem1->getWidth()) / 2.0f;
-        float centroY = (screenHeight - imagem1->getHeight()) / 2.0f;
-        CV::translate(centroX, centroY);
+        //float centroX = (screenWidth - imagem1->getWidth()) / 2.0f;
+        //float centroY = (screenHeight - imagem1->getHeight()) / 2.0f;
+        CV::translate(posImagemX, posImagemY);
 
         imagem1->render();
+
+		CV::translate(0, 0);
 	}
 
 
@@ -137,6 +145,48 @@ void mouse(int button, int state, int wheel, int direction, int x, int y)
 	   meuRetangulo->tratarCliqueMouse(button, state, x, y, botaoRetangulo->ativo);
    }
 
+   if (button == 0 && state == 0) {
+	   if(botaoImagem->ativo && imagem1 != NULL){
+		   // Verifica se o clique do mouse foi DENTRO da área da imagem
+		   if (x >= posImagemX && x <= posImagemX + imagem1->getWidth() &&
+			   y >= posImagemY && y <= posImagemY + imagem1->getHeight()) {
+
+			   arrastandoImagem = true; // Inicia o arrasto
+
+			   // Calcula a distância do clique para a origem (ponta) da imagem
+			   arrastoX = x - posImagemX;
+			   arrastoY = y - posImagemY;
+		   }
+	   }
+   }
+
+   // soltou clique 
+   if (button == 0 && state == 1) {
+	   arrastandoImagem = false;
+   }
+	   // movendo mouse
+	   if (button == -2) {
+		   // Se a flag de arrasto for verdadeira, move a imagem
+		   if (arrastandoImagem == true) {
+			   posImagemX = x - arrastoX;
+			   posImagemY = y - arrastoY;
+
+			   if (posImagemX < 0) {
+				   posImagemX = 0; 
+			   }
+			   if (posImagemX > screenWidth - imagem1->getWidth()) {
+				   posImagemX = screenWidth - imagem1->getWidth(); // Bateu na direita
+			   }
+
+			   if (posImagemY < 150) {
+				   posImagemY = 150; // Bateu em baixo
+			   }
+			   if (posImagemY > 600 - imagem1->getHeight()) {
+				   posImagemY = 600 - imagem1->getHeight(); // bateu em cima
+			   }
+		   }
+	   }
+   
    
 }
 
