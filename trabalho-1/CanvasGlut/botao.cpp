@@ -13,7 +13,7 @@ Botao::Botao(int _x, int _y, int _largura, int _altura, const char* _txtMostrar,
     ativo = false;
 }
 
-void Botao::desenhaBotao() {
+void Botao::desenha() {
 	CV::color(0.23f, 0.51f, 0.96f); // cor do fundo
     CV::rectFill(x, y, x + largura, y + altura); // Fundo
 

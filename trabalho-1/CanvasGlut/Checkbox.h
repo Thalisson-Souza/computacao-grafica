@@ -3,7 +3,9 @@
 #ifndef CHECKBOX_H
 #define CHECKBOX_H
 
-class Checkbox {
+#include "UI_component.h"
+
+class Checkbox : public UI_Component{
 public:
     int x, y, tamanho;
     bool marcado;
@@ -11,9 +13,10 @@ public:
 
     Checkbox(int _x, int _y, const char* _texto);
 
-    void desenharCheckbox();
+    void desenha() override;
+
     bool colidiu(int mouseX, int mouseY);
-    void mouse(int button, int state, int mouseX, int mouseY);
+    void mouse(int button, int state, int mouseX, int mouseY) override;
 };
 
 #endif

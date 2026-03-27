@@ -48,6 +48,9 @@
     <ClCompile Include="retangulo.cpp">
       <Filter>src\shapes</Filter>
     </ClCompile>
+    <ClCompile Include="ui_manager.cpp">
+      <Filter>src\ui-components</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Botao.h">
@@ -69,6 +72,12 @@
       <Filter>include</Filter>
     </ClInclude>
     <ClInclude Include="Retangulo.h">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="UI_component.h">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="UI_manager.h">
       <Filter>include</Filter>
     </ClInclude>
   </ItemGroup>

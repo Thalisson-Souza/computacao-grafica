@@ -11,7 +11,7 @@ Checkbox::Checkbox(int _x, int _y, const char* _texto) {
     marcado = false; 
 }
 
-void Checkbox::desenharCheckbox() {
+void Checkbox::desenha() {
     CV::color(0.23f, 0.51f, 0.96f); // Cor da borda
     CV::rect(x, y, x + tamanho, y + tamanho);
 

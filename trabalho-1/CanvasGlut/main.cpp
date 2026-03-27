@@ -18,6 +18,8 @@
 
 #include "Retangulo.h"
 
+#include "UI_manager.h"
+
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:4996)
 
@@ -54,9 +56,11 @@ bool arrastandoImagem = false;
 float arrastoX = 0.0f;
 float arrastoY = 0.0f;
 
-
 Retangulo* meuRetangulo;
 Botao* botaoRetangulo;
+
+UI_manager ui_manager;
+
 
 void desenhaFundoTela() {
 	// desenho de fundo da interface, cor azul escura
@@ -79,10 +83,8 @@ void render()
 	desenhaFundoControles();
 
 	CV::color(0.290f, 0.333f, 0.407f);
-	botaoRetangulo->desenhaBotao();
-	botaoImagem->desenhaBotao();
-	meuSlider->desenharSlider();
-	minhaCheckbox->desenharCheckbox();
+	
+	ui_manager.desenharTodos();
 
 
 	if (botaoImagem->ativo && imagem1 != NULL) {
@@ -136,10 +138,7 @@ void mouse(int button, int state, int wheel, int direction, int x, int y)
    printf("\nmouse %d %d %d %d %d %d", button, state, wheel, direction,  x, y);
 
    // componentes processam seus próprios mouses cliques
-   minhaCheckbox->mouse(button, state, x, y);
-   botaoImagem->mouse(button, state, x, y);
-   botaoRetangulo->mouse(button, state, x, y);
-   meuSlider->mouse(button, state, x, y);
+   ui_manager.tratarMouse(button, state, x, y);
 
    if (meuRetangulo != NULL) {
 	   meuRetangulo->tratarCliqueMouse(button, state, x, y, botaoRetangulo->ativo);
@@ -192,15 +191,17 @@ void mouse(int button, int state, int wheel, int direction, int x, int y)
 
 int main(void)
 {
-
    CV::init(&screenWidth, &screenHeight, "Thalisson Souza - GUI");
 
    botaoImagem = new Botao(BOTAO_IMG_X, BOTAO_IMG_Y, BOTAO_IMG_LARGURA, BOTAO_IMG_ALTURA, "Mostrar Imagem", "Ocultar Imagem");
-
    botaoRetangulo = new Botao(BOTAO_RET_X, BOTAO_RET_Y, BOTAO_RET_LARGURA, BOTAO_RET_ALTURA, "desenhar retangulo: OFF", "desenhar retangulo: ON");
-
    meuSlider = new Slider(720, 650, 210);
    minhaCheckbox = new Checkbox(650, 635, "Checkbox");
+
+   ui_manager.adicionarComponente(botaoImagem);
+   ui_manager.adicionarComponente(botaoRetangulo);
+   ui_manager.adicionarComponente(meuSlider);
+   ui_manager.adicionarComponente(minhaCheckbox);
 
    meuRetangulo = new Retangulo(-1, -1, -1, -1);
 

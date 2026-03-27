@@ -11,7 +11,7 @@ Slider::Slider(int _x, int _y, int _largura) {
     arrastando = false;
 }
 
-void Slider::desenharSlider() {
+void Slider::desenha() {
     CV::color(0.23f, 0.51f, 0.96f); // cor da barra do slider
     CV::rectFill(x, y, x + largura, y + ALTURA_BARRA);
 

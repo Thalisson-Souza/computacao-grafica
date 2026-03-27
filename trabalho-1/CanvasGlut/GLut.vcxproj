@@ -176,6 +176,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="retangulo.cpp" />
     <ClCompile Include="slider.cpp" />
+    <ClCompile Include="ui_manager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bmp.h" />
@@ -184,6 +185,8 @@
     <ClInclude Include="gl_canvas2d.h" />
     <ClInclude Include="Retangulo.h" />
     <ClInclude Include="Slider.h" />
+    <ClInclude Include="UI_component.h" />
+    <ClInclude Include="UI_manager.h" />
     <ClInclude Include="Vector2.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

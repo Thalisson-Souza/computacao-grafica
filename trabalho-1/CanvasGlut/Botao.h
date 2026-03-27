@@ -5,8 +5,9 @@
 
 #include "gl_canvas2d.h"
 #include <stdio.h> 
+#include "UI_component.h"
 
-class Botao {
+class Botao : public UI_Component{
 public:
     int x, y, largura, altura;
     const char* textoMostrar;
@@ -14,10 +15,11 @@ public:
     bool ativo;
 
     Botao(int _x, int _y, int _largura, int _altura, const char* _txtMostrar, const char* _txtOcultar); // Construtor: define as propriedades iniciais do botão
-    void desenhaBotao(); // Função desenhar o botão
+
+    void desenha() override;
     bool colidiu(int mouseX, int mouseY); // Função ver onde foi o clique, se esta dentro do botao
 
-    void mouse(int button, int state, int mouseX, int mouseY);
+    void mouse(int button, int state, int mouseX, int mouseY) override;
 };
 
 
