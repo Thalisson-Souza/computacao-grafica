@@ -25,6 +25,24 @@
     <Filter Include="src\shapes">
       <UniqueIdentifier>{3a695acb-8a96-4cd3-a937-7395766a4796}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\scene">
+      <UniqueIdentifier>{abf8aed0-5508-4f26-8f73-265c0a055d3d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\scene">
+      <UniqueIdentifier>{c0f231fe-1c68-4c5e-96c6-23ac86486c26}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\core">
+      <UniqueIdentifier>{8482f2e8-a9fc-4dd4-a4ab-caf04b825b5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ui">
+      <UniqueIdentifier>{0cd50fb7-159b-401a-af01-ec914ed65d16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\shapes">
+      <UniqueIdentifier>{a69af9ae-45bc-407a-b089-bdb9db8f76d0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\utils">
+      <UniqueIdentifier>{f258862f-ae78-4bc3-8d10-f48b956b8f25}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -51,34 +69,49 @@
     <ClCompile Include="ui_manager.cpp">
       <Filter>src\ui-components</Filter>
     </ClCompile>
+    <ClCompile Include="sceneManager.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="imageScene.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Botao.h">
-      <Filter>include</Filter>
+    <ClInclude Include="SceneManager.h">
+      <Filter>include\scene</Filter>
     </ClInclude>
-    <ClInclude Include="Slider.h">
-      <Filter>include</Filter>
-    </ClInclude>
-    <ClInclude Include="Vector2.h">
-      <Filter>include</Filter>
+    <ClInclude Include="ImageScene.h">
+      <Filter>include\scene</Filter>
     </ClInclude>
     <ClInclude Include="gl_canvas2d.h">
-      <Filter>include</Filter>
+      <Filter>include\core</Filter>
     </ClInclude>
-    <ClInclude Include="Checkbox.h">
-      <Filter>include</Filter>
-    </ClInclude>
-    <ClInclude Include="Bmp.h">
-      <Filter>include</Filter>
-    </ClInclude>
-    <ClInclude Include="Retangulo.h">
-      <Filter>include</Filter>
-    </ClInclude>
-    <ClInclude Include="UI_component.h">
-      <Filter>include</Filter>
+    <ClInclude Include="Vector2.h">
+      <Filter>include\core</Filter>
     </ClInclude>
     <ClInclude Include="UI_manager.h">
-      <Filter>include</Filter>
+      <Filter>include\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="UI_component.h">
+      <Filter>include\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="Checkbox.h">
+      <Filter>include\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="Slider.h">
+      <Filter>include\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="Retangulo.h">
+      <Filter>include\shapes</Filter>
+    </ClInclude>
+    <ClInclude Include="Drawable.h">
+      <Filter>include\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Bmp.h">
+      <Filter>include\utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Botao.h">
+      <Filter>include\ui</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

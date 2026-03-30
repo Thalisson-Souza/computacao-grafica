@@ -173,8 +173,10 @@
     <ClCompile Include="botao.cpp" />
     <ClCompile Include="checkbox.cpp" />
     <ClCompile Include="gl_canvas2d.cpp" />
+    <ClCompile Include="imageScene.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="retangulo.cpp" />
+    <ClCompile Include="sceneManager.cpp" />
     <ClCompile Include="slider.cpp" />
     <ClCompile Include="ui_manager.cpp" />
   </ItemGroup>
@@ -182,8 +184,11 @@
     <ClInclude Include="Bmp.h" />
     <ClInclude Include="Botao.h" />
     <ClInclude Include="Checkbox.h" />
+    <ClInclude Include="Drawable.h" />
     <ClInclude Include="gl_canvas2d.h" />
+    <ClInclude Include="ImageScene.h" />
     <ClInclude Include="Retangulo.h" />
+    <ClInclude Include="SceneManager.h" />
     <ClInclude Include="Slider.h" />
     <ClInclude Include="UI_component.h" />
     <ClInclude Include="UI_manager.h" />

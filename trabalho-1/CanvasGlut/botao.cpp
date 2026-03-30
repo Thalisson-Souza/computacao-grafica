@@ -15,12 +15,12 @@ Botao::Botao(int _x, int _y, int _largura, int _altura, const char* _txtMostrar,
 
 void Botao::desenha() {
 	CV::color(0.23f, 0.51f, 0.96f); // cor do fundo
-    CV::rectFill(x, y, x + largura, y + altura); // Fundo
+    CV::rectFill(x, y, x + largura, y + altura); // fundo
 
     CV::color(0.86f, 0.92f, 0.99f); // cor do contorno
     CV::rect(x, y, x + largura, y + altura);   // contorno
 
-    // Define qual texto
+    // define qual texto
     int textoX = x + 20;
     int textoY = y + 20;
     if (ativo) {
@@ -31,7 +31,7 @@ void Botao::desenha() {
     }
 }
 
-// Função ver onde foi o clique, se esta dentro do botao
+// função ver onde foi o clique, se esta dentro do botao
 bool Botao::colidiu(int mouseX, int mouseY) {
     return (mouseX >= x && mouseX <= x + largura && mouseY >= y && mouseY <= y + altura);
 }
