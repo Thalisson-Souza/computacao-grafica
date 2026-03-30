@@ -11,8 +11,6 @@ class Image_scene : public Drawable {
 private:
     Bmp* imagem;
     float posImagemX, posImagemY;
-    bool arrastando;
-    float arrastoX, arrastoY;
     bool ativo;
 
     // limites de tela 
@@ -26,8 +24,9 @@ public:
 
     // mwtodos da interface
     void render() override;
-    void mouse(int button, int state, int mouseX, int mouseY) override;
     bool isInside(int mx, int my) override;
+
+    void mover(float dX, float dY) override;
 
     void setAtivo(bool estado) { ativo = estado; }
 };

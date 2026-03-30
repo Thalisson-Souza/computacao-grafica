@@ -121,9 +121,7 @@ void mouse(int button, int state, int wheel, int direction, int x, int y){
 
    if (minhaImagem) minhaImagem->setAtivo(botaoImagem->ativo);
 
-   if (button == 0 && state == 0 && botaoRetangulo->ativo && y < 600) { // se clicou e o botao de retangulo esta ativo e nao esta clicando na area de controle
-	   scene_manager.criarNovoRetangulo(x, y);
-   }
+   scene_manager.setModoCriarRetangulo(botaoRetangulo->ativo);
 
    scene_manager.tratarMouseEmTodasCenas(button, state, x, y);
     

@@ -13,20 +13,24 @@ private:
 	bool ativo = false; 
 
 public:
-	Retangulo(float x1, float y1, float x2, float y2);
+	Retangulo(float xInicial, float yInicial);
 	
 	void render() override;
-	void mouse(int button, int state, int mouseX, int mouseY) override;
 	bool isInside(int x, int y) override;
 
+	void mover(float dX, float dY) override;
 
-	void iniciarDesenho(float mouseX, float mouseY);
-	void atualizarDesenho(float mouseX, float mouseY);
-	void finalizarDesenho(float mouseX, float mouseY);
+	void atualizarFim(float mouseX, float mouseY);
+	void finalizar();
+
 
 
 	void setAtivo(bool estado) {
 		ativo = estado;
+	}
+
+	bool estaDesenhando() const {
+		return desenhando;
 	}
 };
 

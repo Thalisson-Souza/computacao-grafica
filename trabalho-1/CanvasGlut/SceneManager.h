@@ -11,12 +11,25 @@ class SceneManager {
 private:
 	std::vector<Drawable*> objetosCena; // lista de objetos desenháveis na cena
 
+	Drawable* objetoSelecionado = nullptr;
+	Retangulo* retanguloSendoDesenhado = nullptr;
+
+	int ultimoMouseX = 0;
+	int ultimoMouseY = 0;
+
+	bool modoCriarRetangulo = false;
+	float LIMITE_Y_CENA = 600.0f;
+
 public:
 	void adicionarObjeto(Drawable* obj);
 	void renderizarTodasCenas();
+
+	void setModoCriarRetangulo(bool ativo);
 	void tratarMouseEmTodasCenas(int button, int state, int mouseX, int mouseY);
 
-	void criarNovoRetangulo(int x, int y);
+
+private:
+	Drawable* encontrarObjetoEmCima(int mouseX, int mouseY);
 };
 
 
