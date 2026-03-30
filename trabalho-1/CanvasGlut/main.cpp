@@ -119,10 +119,6 @@ void mouse(int button, int state, int wheel, int direction, int x, int y){
    // componentes processam seus próprios mouses cliques
    ui_manager.tratarMouse(button, state, x, y);
 
-   if (minhaImagem) minhaImagem->setAtivo(botaoImagem->ativo);
-
-   scene_manager.setModoCriarRetangulo(botaoRetangulo->ativo);
-
    scene_manager.tratarMouseEmTodasCenas(button, state, x, y);
     
 }
@@ -140,6 +136,14 @@ int main(void) {
    ui_manager.adicionarComponente(botaoRetangulo);
    ui_manager.adicionarComponente(meuSlider);
    ui_manager.adicionarComponente(minhaCheckbox);
+
+   botaoImagem->setOnClick([&]() {
+	   minhaImagem->setAtivo(botaoImagem->ativo);
+	   });
+
+   botaoRetangulo->setOnClick([&]() {
+	   scene_manager.setModoCriarRetangulo(botaoRetangulo->ativo);
+	   });
 
    // instancia a cena
    minhaImagem = new Image_scene(".\\images\\img4.bmp", 200.0f, 200.0f);

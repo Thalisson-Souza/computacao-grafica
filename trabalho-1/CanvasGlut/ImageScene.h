@@ -11,7 +11,6 @@ class Image_scene : public Drawable {
 private:
     Bmp* imagem;
     float posImagemX, posImagemY;
-    bool ativo;
 
     // limites de tela 
     int limiteTelaDir = 1000;
@@ -20,6 +19,8 @@ private:
     int limiteTelaCima = 600;
 
 public:
+    bool ativo;
+    
     Image_scene(const char* caminho, float startX, float startY);
 
     // mwtodos da interface

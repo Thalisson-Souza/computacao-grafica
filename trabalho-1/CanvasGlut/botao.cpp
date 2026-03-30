@@ -37,9 +37,13 @@ bool Botao::colidiu(int mouseX, int mouseY) {
 }
 
 void Botao::mouse(int button, int state, int mouseX, int mouseY) {
-    if (state == 0) { 
+    if (button == 0 && state == 0) { 
         if (colidiu(mouseX, mouseY)) {
             ativo = !ativo; 
+
+            if(onClick){
+                onClick();
+            }
         }
     }
 }
