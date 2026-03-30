@@ -5,6 +5,7 @@
 
 #include <vector>
 #include "Drawable.h"
+#include "Retangulo.h"
 
 class SceneManager {
 private:
@@ -14,6 +15,8 @@ public:
 	void adicionarObjeto(Drawable* obj);
 	void renderizarTodasCenas();
 	void tratarMouseEmTodasCenas(int button, int state, int mouseX, int mouseY);
+
+	void criarNovoRetangulo(int x, int y);
 };
 
 

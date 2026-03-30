@@ -34,6 +34,8 @@ void Retangulo::mouse(int button, int state, int mouseX, int mouseY) {
 	}
 	else if (button == 0 && state == 1) { // soltou
 		finalizarDesenho(mouseX, mouseY);
+
+		ativo = false;
 	}
 }
 

@@ -59,7 +59,6 @@ UI_manager ui_manager;
 SceneManager scene_manager;
 
 Image_scene* minhaImagem;
-Retangulo* meuRetangulo;
 
 
 void desenhaFundoTela() {
@@ -111,8 +110,7 @@ void keyboardUp(int key){
 }
 
 //funcao para tratamento de mouse: cliques, movimentos e arrastos
-void mouse(int button, int state, int wheel, int direction, int x, int y)
-{
+void mouse(int button, int state, int wheel, int direction, int x, int y){
    mouseX = x; //guarda as coordenadas do mouse para exibir dentro da render()
    mouseY = y;
 
@@ -121,8 +119,11 @@ void mouse(int button, int state, int wheel, int direction, int x, int y)
    // componentes processam seus próprios mouses cliques
    ui_manager.tratarMouse(button, state, x, y);
 
-   if (meuRetangulo) meuRetangulo->setAtivo(botaoRetangulo->ativo);
    if (minhaImagem) minhaImagem->setAtivo(botaoImagem->ativo);
+
+   if (button == 0 && state == 0 && botaoRetangulo->ativo && y < 600) { // se clicou e o botao de retangulo esta ativo e nao esta clicando na area de controle
+	   scene_manager.criarNovoRetangulo(x, y);
+   }
 
    scene_manager.tratarMouseEmTodasCenas(button, state, x, y);
     
@@ -143,10 +144,8 @@ int main(void) {
    ui_manager.adicionarComponente(minhaCheckbox);
 
    // instancia a cena
-   meuRetangulo = new Retangulo(-1, -1, -1, -1);
    minhaImagem = new Image_scene(".\\images\\img4.bmp", 200.0f, 200.0f);
 
-   scene_manager.adicionarObjeto(meuRetangulo);
    scene_manager.adicionarObjeto(minhaImagem);
 
    CV::run();

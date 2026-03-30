@@ -15,3 +15,10 @@ void SceneManager::tratarMouseEmTodasCenas(int button, int state, int mouseX, in
 		obj->mouse(button, state, mouseX, mouseY);
 	}
 }
+
+void SceneManager::criarNovoRetangulo(int x, int y) {
+	Retangulo* novoRetangulo = new Retangulo((float)x, (float)y, (float)x, (float)y);
+
+	novoRetangulo->setAtivo(true); // ativa o retângulo para começar a desenhar
+	objetosCena.push_back(novoRetangulo);
+}
