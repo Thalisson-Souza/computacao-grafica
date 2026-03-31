@@ -4,12 +4,12 @@
 #define CONSTANTS_H
 
 namespace Janela {
-    constexpr int LARGURA_TELA = 1000;
+    constexpr int LARGURA_TELA = 1200;
     constexpr int ALTURA_TELA = 750;
 }
 
 namespace Painel {
-	constexpr int LARGURA = Janela::LARGURA_TELA;
+    constexpr int LARGURA = Janela::LARGURA_TELA;
     constexpr int ALTURA = 50;
     constexpr int POSICAO_Y = 600;
 }
@@ -26,24 +26,44 @@ namespace ImagemPadrao {
     constexpr float POSICAO_INICIAL_Y = 200.0f;
 }
 
+namespace LayoutUI {
+    constexpr int MARGEM_X = 30;
+    constexpr int ESPACO_X = 20;
+    constexpr int Y_BOTOES = 650;
+}
+
 namespace BotaoImagem {
-    constexpr int X = 15;
-    constexpr int Y = 635;
+    constexpr int X = LayoutUI::MARGEM_X;
+    constexpr int Y = LayoutUI::Y_BOTOES;
     constexpr int LARGURA = 180;
     constexpr int ALTURA = 50;
 }
 
 namespace BotaoRetangulo {
-    constexpr int X = 220;
-    constexpr int Y = 635;
+    constexpr int X = BotaoImagem::X + BotaoImagem::LARGURA + LayoutUI::ESPACO_X;
+    constexpr int Y = LayoutUI::Y_BOTOES;
     constexpr int LARGURA = 270;
     constexpr int ALTURA = 50;
 }
 
+namespace BotaoRotacionarImagem {
+    constexpr int X = BotaoRetangulo::X + BotaoRetangulo::LARGURA + LayoutUI::ESPACO_X;
+    constexpr int Y = LayoutUI::Y_BOTOES;
+    constexpr int LARGURA = 180;
+    constexpr int ALTURA = 50;
+}
+
+namespace CheckboxPadrao {
+    constexpr int X = BotaoRotacionarImagem::X + BotaoRotacionarImagem::LARGURA + LayoutUI::ESPACO_X + 80;
+    constexpr int Y = 660; 
+    constexpr int TAMANHO = 22;
+    constexpr int PREENCHIMENTO = 3;
+}
+
 namespace SliderPadrao {
-    constexpr int X = 720;
-    constexpr int Y = 650;
-    constexpr int LARGURA = 210;
+    constexpr int X = CheckboxPadrao::X + 110;
+    constexpr int Y = 670;
+    constexpr int LARGURA = 180;
 
     constexpr int ALTURA_BARRA = 10;
     constexpr int OFFSET_Y_BOTAO = 6;
@@ -57,18 +77,13 @@ namespace SliderPadrao {
     constexpr float PERCENTUAL_MAXIMO = 100.0f;
 }
 
-namespace CheckboxPadrao {
-    constexpr int X = 650;
-    constexpr int Y = 635;
-    constexpr int TAMANHO = 40;
-    constexpr int PREENCHIMENTO = 3;
-}
-
 namespace Texto {
     constexpr int DESLOCAMENTO_X_BOTAO = 20;
     constexpr int DESLOCAMENTO_Y_BOTAO = 20;
+
+    // texto do checkbox em cima da caixinha
     constexpr int DESLOCAMENTO_X_CHECKBOX = -50;
-    constexpr int DESLOCAMENTO_Y_CHECKBOX = 50;
+    constexpr int DESLOCAMENTO_Y_CHECKBOX = 35;
 }
 
 namespace Cores {

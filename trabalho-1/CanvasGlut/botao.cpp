@@ -21,7 +21,7 @@ void Botao::desenha() {
     CV::rect(x, y, x + largura, y + altura);   // contorno
 
     // define qual texto
-    int textoX = x + Texto::DESLOCAMENTO_X_BOTAO;
+    int textoX = x + Texto::DESLOCAMENTO_X_BOTAO;   
     int textoY = y + Texto::DESLOCAMENTO_Y_BOTAO;
     if (ativo) {
         CV::text(textoX, textoY, textoOcultar);

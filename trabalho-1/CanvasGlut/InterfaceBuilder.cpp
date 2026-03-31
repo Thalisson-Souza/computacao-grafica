@@ -16,6 +16,8 @@ void InterfaceBuilder::instanciarComponentes() {
     botaoRetangulo = new Botao(BotaoRetangulo::X, BotaoRetangulo::Y, BotaoRetangulo::LARGURA, BotaoRetangulo::ALTURA, "Desenhar Retangulo: OFF", "Desenhar Retangulo: ON");
     botaoSlider = new Slider(SliderPadrao::X, SliderPadrao::Y, SliderPadrao::LARGURA);
     botaoCheckbox = new Checkbox(CheckboxPadrao::X, CheckboxPadrao::Y, "Tons de Cinza");
+
+	botaoRotacionarImagem = new Botao(BotaoRotacionarImagem::X, BotaoRotacionarImagem::Y, BotaoRotacionarImagem::LARGURA, BotaoRotacionarImagem::ALTURA, "Girar imagem", "Girar imagem");
 }
 
 void InterfaceBuilder::registrarComponentes() {
@@ -23,6 +25,7 @@ void InterfaceBuilder::registrarComponentes() {
     ui.adicionarComponente(botaoRetangulo);
     ui.adicionarComponente(botaoSlider);
     ui.adicionarComponente(botaoCheckbox);
+	ui.adicionarComponente(botaoRotacionarImagem);
 }
 
 void InterfaceBuilder::configurarEventos() {

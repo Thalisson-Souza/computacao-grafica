@@ -16,6 +16,7 @@ private:
 
     Botao* botaoImagem = nullptr;
     Botao* botaoRetangulo = nullptr;
+	Botao* botaoRotacionarImagem = nullptr;
     Slider* botaoSlider = nullptr;
     Checkbox* botaoCheckbox = nullptr;
 

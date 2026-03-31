@@ -20,9 +20,12 @@ void Checkbox::desenha() {
         CV::rectFill(x + CheckboxPadrao::PREENCHIMENTO, y + CheckboxPadrao::PREENCHIMENTO, x + tamanho -CheckboxPadrao::PREENCHIMENTO, y + tamanho - CheckboxPadrao::PREENCHIMENTO);
     }
 
+    int larguraTexto = strlen(texto) * 8;
+    int centroX = x + (tamanho / 2) - (larguraTexto / 2);
+
     // escreve ao lado do checkbox
-    CV::color(Cores::BORDA_R, Cores::BORDA_G, Cores::BORDA_B); // cor do texto 
-    CV::text(x + Texto::DESLOCAMENTO_X_CHECKBOX, y + Texto::DESLOCAMENTO_Y_CHECKBOX, texto);
+    CV::color(Cores::BORDA_R, Cores::BORDA_G, Cores::BORDA_B);
+    CV::text(centroX, y + Texto::DESLOCAMENTO_Y_CHECKBOX, texto);
 }
 
 bool Checkbox::colidiu(int mouseX, int mouseY) {
