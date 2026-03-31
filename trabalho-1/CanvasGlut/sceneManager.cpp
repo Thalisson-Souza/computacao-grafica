@@ -19,7 +19,27 @@ void SceneManager::setModo(ModoCriacao novoModo) {
 void SceneManager::criarNovaImagem(const char* caminho, float x, float y) {
     Image_scene* novaImagem = new Image_scene(caminho, x, y);
     novaImagem->setAtivo(true);
+
+    novaImagem->setBrilho(nivelBrilho);
+    novaImagem->setTomDeCinza(estadoCinza);
+
     objetosCena.push_back(novaImagem);
+}
+
+void SceneManager::aplicarEfeitosImagens(float brilho, bool cinza) {
+    // Salva o estado atual no manager para eventuais novas imagens
+    nivelBrilho = brilho;
+    estadoCinza = cinza;
+
+    // Atualiza todas as imagens que já estão desenhadas na cena
+    for (Drawable* obj : objetosCena) {
+        // Usa o dynamic_cast para extrair apenas quem é Image_scene (ignora os retângulos)
+        Image_scene* img = dynamic_cast<Image_scene*>(obj);
+        if (img != nullptr) {
+            img->setBrilho(nivelBrilho);
+            img->setTomDeCinza(estadoCinza);
+        }
+    }
 }
 
 Drawable* SceneManager::encontrarObjetoEmCima(int mouseX, int mouseY) {

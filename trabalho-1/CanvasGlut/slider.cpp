@@ -41,6 +41,8 @@ void Slider::atualizar(int mouseX) {
     // (limitar entre 0 e 1)
     if (valor < 0) valor = 0;
     if (valor > 1) valor = 1;
+
+    if (onChange) onChange(valor);
 }
 
 void Slider::mouse(int button, int state, int mouseX, int mouseY) {

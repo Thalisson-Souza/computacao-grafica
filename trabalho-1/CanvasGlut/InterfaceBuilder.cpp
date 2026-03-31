@@ -30,7 +30,7 @@ void InterfaceBuilder::configurarEventos() {
     // O Botão de Imagem agora atua como um "Invocador"
     botaoImagem->setOnClick([this]() {
         // Manda o Gerente fabricar a imagem e colocar na cena
-        this->scene.criarNovaImagem(".\\images\\img1_256x256.bmp", 200.0f, 200.0f);
+        this->scene.criarNovaImagem(".\\images\\img4.bmp", 200.0f, 200.0f);
 
         // Desliga o botão para que o próximo clique insira outra imagem
         this->botaoImagem->ativo = false;
@@ -44,5 +44,20 @@ void InterfaceBuilder::configurarEventos() {
         else {
             this->scene.setModo(MODO_SELECAO);
         }
+        });
+
+
+    // Slider de Brilho
+    botaoSlider->setOnChange([this](float valor) {
+        // A multiplicação por 2 altera o range de (0 a 1) para (0 a 2.0). 
+        // O valor 0.5 do slider multiplicando por 2 será o "1.0f", ou seja: brilho normal.
+        float novoBrilho = valor * 2.0f;
+        this->scene.aplicarEfeitosImagens(novoBrilho, this->botaoCheckbox->marcado);
+        });
+
+    // Checkbox de Tons de Cinza
+    botaoCheckbox->setOnChange([this](bool marcado) {
+        float brilhoAtual = this->botaoSlider->valor * 2.0f;
+        this->scene.aplicarEfeitosImagens(brilhoAtual, marcado);
         });
 }

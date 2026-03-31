@@ -60,10 +60,11 @@ void Bmp::convertBGRtoRGB()
     }
 }
 
-void Bmp::render()
+void Bmp::render(float multiplicadorBrilho, bool tonsDeCinza)
 {
     if (data == NULL) return;
 
+    bool aplicarBrilho = (multiplicadorBrilho != 1.0f);
 
     for (int y = 0; y < height; y++)
     {
@@ -71,9 +72,32 @@ void Bmp::render()
         {
             int idx = y * bytesPerLine + x * 3;
 
+            // cores da imagem normal
             float r = data[idx] / 255.0f;
             float g = data[idx + 1] / 255.0f;
             float b = data[idx + 2] / 255.0f;
+
+            // efeito do Slider (brilho)
+            // multiplicar a cor pelo valor do slider para aumentar ou diminuir o brilho (< 1.0 mais escuro, > 1.0 mais claro)
+            if (aplicarBrilho) {
+                r *= multiplicadorBrilho;
+                g *= multiplicadorBrilho;
+                b *= multiplicadorBrilho;
+            }
+            
+
+            // efeito do Checkbox (tons de cinza) BÔNUS!
+            if (tonsDeCinza) {
+                float cinza = (r * 0.299f) + (g * 0.587f) + (b * 0.114f);
+                r = cinza;
+                g = cinza;
+                b = cinza;
+            }
+
+			// limites das cores (entre 0 e 1)
+            if (r > 1.0f) r = 1.0f;
+            if (g > 1.0f) g = 1.0f;
+            if (b > 1.0f) b = 1.0f;
 
             CV::color(r, g, b);
             CV::point(x, y);

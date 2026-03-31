@@ -59,6 +59,6 @@ public:
 	int    getWidth(void);
 	int    getHeight(void);
 	void   convertBGRtoRGB(void);
-	void render();
+	void render(float multiplicadorBrilho = 1.0f, bool tonsDeCinza = false);
 };
 #endif

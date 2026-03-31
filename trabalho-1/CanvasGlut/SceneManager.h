@@ -27,6 +27,9 @@ private:
 	bool modoCriarRetangulo = false;
 	float LIMITE_Y_CENA = Cena::LIMITE_CIMA;
 
+	bool estadoCinza = false;
+	float nivelBrilho = 1.0f;
+
 	ModoCriacao modoAtual = MODO_SELECAO;
 
 public:
@@ -38,6 +41,14 @@ public:
 	void tratarMouseEmTodasCenas(int button, int state, int mouseX, int mouseY);
 
 	void criarNovaImagem(const char* caminho, float x, float y);
+
+	void aplicarEfeitosImagens(float brilho, bool cinza);
+
+	void setFiltroCinza(bool ativo) { estadoCinza = ativo; }
+	void setNivelBrilho(float valor) { nivelBrilho = valor; }
+
+	bool getFiltroCinza() const { return estadoCinza; }
+	float getNivelBrilho() const { return nivelBrilho; }
 
 private:
 	Drawable* encontrarObjetoEmCima(int mouseX, int mouseY);

@@ -18,19 +18,25 @@ private:
     int limiteTelaEsq = Cena::LIMITE_ESQUERDA;
     int limiteTelaBaixo = Cena::LIMITE_BAIXO;
     int limiteTelaCima = Cena::LIMITE_CIMA;
+
+    float brilho;
+    bool tomDeCinza;
 public:
     bool ativo;
     
     Image_scene(const char* caminho, float startX, float startY);
     virtual ~Image_scene();
 
-    // mwtodos da interface
+    // metodos da interface
     void render() override;
     bool isInside(int mx, int my) override;
 
     void mover(float dX, float dY) override;
 
     void setAtivo(bool estado) { ativo = estado; }
+
+    void setBrilho(float novoBrilho) { brilho = novoBrilho; }
+    void setTomDeCinza(bool estado) { tomDeCinza = estado; }
 };
 
 #endif

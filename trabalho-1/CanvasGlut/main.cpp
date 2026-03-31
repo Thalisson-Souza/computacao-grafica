@@ -1,7 +1,25 @@
 
-//  Instruções:
-//    Programa cheio de numeros magicos. Nao use isso nunca.
-// *********************************************************************/
+/*
+	TRABALHO 1 - Computação Gráfica - 2026.1
+	Thalisson Souza
+
+	ITENS IMPLEMENTADOS:
+	- [Obrigatório] Estruturação com lógica orientada a objetos (uso de UI_manager e SceneManager)
+	- [Obrigatório] Componentes solicitados: 2 Botões, 1 Slider (controla a opacidade/brilho), 1 Checkbox (exibe contornos)
+	- [Obrigatório] Retângulos: Permite arrastar para desenhar e mover posteriormente.
+	- [Obrigatório] Imagem BMP: Carregamento do arquivo .bmp e movimentação com o mouse.
+	- [Extra] (Insira aqui caso tenha feito algo além do exigido)
+
+
+	INSTRUÇÕES DE USO:
+	- Botão Esquerdo do Mouse: 
+		- Na guia de controles superior: interage com os botões, arrasta slider, clica checkbox, entra modo desenho de retangulos.
+
+	- No modo desenho de retângulos: clicar e arrastar para desenhar um retângulo de tamanho a sua escolha.
+	- Mover retângulos: deve desativar modo desenho ("Desenhar retângulo: OFF"), clicar em um para selecionar e arrasta para mover.
+	- Mover imagems: clicar e arrastar para mover a imagem pela tela.
+*/
+
 
 #include <GL/glut.h>
 #include <GL/freeglut_ext.h> //callback da wheel do mouse.

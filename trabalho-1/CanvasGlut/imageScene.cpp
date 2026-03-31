@@ -7,6 +7,9 @@ Image_scene::Image_scene(const char* caminho, float startX, float startY) {
     posImagemX = startX;
     posImagemY = startY;
     ativo = false; 
+
+    brilho = 1.0f;
+    tomDeCinza = false;
 }
 
 Image_scene::~Image_scene() {
@@ -19,7 +22,7 @@ void Image_scene::render() {
     if (!ativo || imagem == NULL) return; // desenha se estiver ativa
 
     CV::translate(posImagemX, posImagemY);
-    imagem->render();
+    imagem->render(brilho, tomDeCinza);
     CV::translate(0, 0);
 }
 

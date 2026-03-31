@@ -34,6 +34,7 @@ void Checkbox::mouse(int button, int state, int mouseX, int mouseY) {
     if (state == 0) { 
         if (colidiu(mouseX, mouseY)) {
             marcado = !marcado; 
+            if (onChange) onChange(marcado);
         }
     }
 }
