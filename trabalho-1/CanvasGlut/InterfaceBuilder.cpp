@@ -15,7 +15,7 @@ void InterfaceBuilder::instanciarComponentes() {
     botaoImagem = new Botao(BotaoImagem::X, BotaoImagem::Y, BotaoImagem::LARGURA, BotaoImagem::ALTURA, "Inserir Imagem", "Inserir Imagem");
     botaoRetangulo = new Botao(BotaoRetangulo::X, BotaoRetangulo::Y, BotaoRetangulo::LARGURA, BotaoRetangulo::ALTURA, "Desenhar Retangulo: OFF", "Desenhar Retangulo: ON");
     botaoSlider = new Slider(SliderPadrao::X, SliderPadrao::Y, SliderPadrao::LARGURA);
-    botaoCheckbox = new Checkbox(CheckboxPadrao::X, CheckboxPadrao::Y, "Checkbox");
+    botaoCheckbox = new Checkbox(CheckboxPadrao::X, CheckboxPadrao::Y, "Tons de Cinza");
 }
 
 void InterfaceBuilder::registrarComponentes() {
@@ -51,7 +51,10 @@ void InterfaceBuilder::configurarEventos() {
     botaoSlider->setOnChange([this](float valor) {
         // A multiplicação por 2 altera o range de (0 a 1) para (0 a 2.0). 
         // O valor 0.5 do slider multiplicando por 2 será o "1.0f", ou seja: brilho normal.
-        float novoBrilho = valor * 2.0f;
+        float brilhoMinimo = 0.2f;
+        float brilhoMaximo = 2.0f;
+
+        float novoBrilho = brilhoMinimo + (brilhoMaximo - brilhoMinimo) * valor;
         this->scene.aplicarEfeitosImagens(novoBrilho, this->botaoCheckbox->marcado);
         });
 

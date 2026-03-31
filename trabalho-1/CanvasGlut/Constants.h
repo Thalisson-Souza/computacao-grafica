@@ -67,7 +67,7 @@ namespace CheckboxPadrao {
 namespace Texto {
     constexpr int DESLOCAMENTO_X_BOTAO = 20;
     constexpr int DESLOCAMENTO_Y_BOTAO = 20;
-    constexpr int DESLOCAMENTO_X_CHECKBOX = -10;
+    constexpr int DESLOCAMENTO_X_CHECKBOX = -50;
     constexpr int DESLOCAMENTO_Y_CHECKBOX = 50;
 }
 
