@@ -142,7 +142,12 @@ int main(void) {
 	   });
 
    botaoRetangulo->setOnClick([&]() {
-	   scene_manager.setModoCriarRetangulo(botaoRetangulo->ativo);
+	   if (botaoRetangulo->ativo) {
+		   scene_manager.setModo(MODO_CRIAR_RETANGULO); // Liga a ferramenta de desenhar
+	   }
+	   else {
+		   scene_manager.setModo(MODO_SELECAO);   // Volta para a seta normal (arrastar/excluir)
+	   }
 	   });
 
    // instancia a cena
