@@ -6,6 +6,7 @@
 #include "Drawable.h"
 #include "Bmp.h"
 #include "gl_canvas2d.h"
+#include "Constants.h"
 
 class Image_scene : public Drawable {
 private:
@@ -13,11 +14,10 @@ private:
     float posImagemX, posImagemY;
 
     // limites de tela 
-    int limiteTelaDir = 1000;
-    int limiteTelaEsq = 0;
-    int limiteTelaBaixo = 150;
-    int limiteTelaCima = 600;
-
+    int limiteTelaDir = Cena::LIMITE_DIREITA;
+    int limiteTelaEsq = Cena::LIMITE_ESQUERDA;
+    int limiteTelaBaixo = Cena::LIMITE_BAIXO;
+    int limiteTelaCima = Cena::LIMITE_CIMA;
 public:
     bool ativo;
     

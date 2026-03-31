@@ -17,9 +17,9 @@ void SceneManager::setModo(ModoCriacao novoModo) {
 
 
 void SceneManager::criarNovaImagem(const char* caminho, float x, float y) {
-    Image_scene* novaImg = new Image_scene(caminho, x, y);
-    novaImg->setAtivo(true);
-    objetosCena.push_back(novaImg);
+    Image_scene* novaImagem = new Image_scene(caminho, x, y);
+    novaImagem->setAtivo(true);
+    objetosCena.push_back(novaImagem);
 }
 
 Drawable* SceneManager::encontrarObjetoEmCima(int mouseX, int mouseY) {
@@ -32,7 +32,7 @@ Drawable* SceneManager::encontrarObjetoEmCima(int mouseX, int mouseY) {
 }
 
 void SceneManager::tratarMouseEmTodasCenas(int button, int state, int mouseX, int mouseY) {
-    if (mouseY >= LIMITE_Y_CENA) return;
+    if (mouseY >= Cena::LIMITE_CIMA) return;
 
     if (button == 2 && state == 0) {
         removerObjetoSelecionado(mouseX, mouseY);

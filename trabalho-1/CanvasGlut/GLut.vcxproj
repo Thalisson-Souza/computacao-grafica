@@ -185,6 +185,7 @@
     <ClInclude Include="Bmp.h" />
     <ClInclude Include="Botao.h" />
     <ClInclude Include="Checkbox.h" />
+    <ClInclude Include="Constants.h" />
     <ClInclude Include="Drawable.h" />
     <ClInclude Include="gl_canvas2d.h" />
     <ClInclude Include="ImageScene.h" />

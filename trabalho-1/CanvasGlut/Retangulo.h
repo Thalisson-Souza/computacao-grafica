@@ -4,6 +4,7 @@
 #define RETANGULO_H
 
 #include "Drawable.h"
+#include "Constants.h"
 
 class Retangulo : public Drawable{
 private:

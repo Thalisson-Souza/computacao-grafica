@@ -6,6 +6,7 @@
 #include <vector>
 #include "Drawable.h"
 #include "Retangulo.h"
+#include "Constants.h"
 
 enum ModoCriacao {
 	MODO_SELECAO,
@@ -24,7 +25,7 @@ private:
 	int ultimoMouseY = 0;
 
 	bool modoCriarRetangulo = false;
-	float LIMITE_Y_CENA = 600.0f;
+	float LIMITE_Y_CENA = Cena::LIMITE_CIMA;
 
 	ModoCriacao modoAtual = MODO_SELECAO;
 

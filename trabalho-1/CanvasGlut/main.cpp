@@ -24,31 +24,32 @@
 #include "SceneManager.h"
 
 #include "InterfaceBuilder.h"
+#include "Constants.h"
 
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:4996)
 
 //largura e altura inicial da tela . Alteram com o redimensionamento de tela.
-int screenWidth = 1000, screenHeight = 750;
+int screenWidth = Janela::LARGURA_TELA, screenHeight = Janela::ALTURA_TELA;
 
 // largura e altura - controles.
-int screenWidthControle = 1000, screenHeightControle = 150;
+int screenWidthControle = Painel::LARGURA, screenHeightControle = Painel::ALTURA;
 
 
 int opcao  = 50;//variavel global para selecao do que sera exibido na canvas.
 int mouseX, mouseY; //variaveis globais do mouse para poder exibir dentro da render().
 
-// Config do tamanho do botao de mostrar imagem
-int BOTAO_IMG_X = 15;
-int BOTAO_IMG_Y = 635;
-int BOTAO_IMG_LARGURA = 180;
-int BOTAO_IMG_ALTURA = 50;
-
-// config do tam do botao do retangulo
-int BOTAO_RET_X = 220;
-int BOTAO_RET_Y = 635;
-int BOTAO_RET_LARGURA = 270;
-int BOTAO_RET_ALTURA = 50;
+//// Config do tamanho do botao de mostrar imagem
+//int BOTAO_IMG_X = 15;
+//int BOTAO_IMG_Y = 635;
+//int BOTAO_IMG_LARGURA = 180;
+//int BOTAO_IMG_ALTURA = 50;
+//
+//// config do tam do botao do retangulo
+//int BOTAO_RET_X = 220;
+//int BOTAO_RET_Y = 635;
+//int BOTAO_RET_LARGURA = 270;
+//int BOTAO_RET_ALTURA = 50;
 
 
 UI_manager ui_manager;
@@ -56,14 +57,14 @@ SceneManager scene_manager;
 
 void desenhaFundoTela() {
 	// desenho de fundo da interface, cor azul escura
-	CV::color(0.066f, 0.094f, 0.152f);
+	CV::color(Cores::FUNDO_R, Cores::FUNDO_G, Cores::FUNDO_B);
 	CV::rectFill(0, 0, screenWidth, screenHeight);
 }
 
 void desenhaFundoControles() {
 	// desenha de fundo area de botoes,checkbox,slider..;
-	CV::color(0.121f, 0.160f, 0.215f);
-	CV::rectFill(0, 600, screenWidthControle, screenHeightControle);
+	CV::color(Cores::FUNDO_CONTROLES_R, Cores::FUNDO_CONTROLES_G, Cores::FUNDO_CONTROLES_B);
+	CV::rectFill(0, Painel::POSICAO_Y, screenWidthControle, screenHeightControle);
 }
 
 //funcao chamada continuamente. Deve-se controlar o que desenhar por meio de variaveis globais

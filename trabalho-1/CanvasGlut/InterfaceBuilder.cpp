@@ -1,4 +1,5 @@
 #include "InterfaceBuilder.h"
+#include "Constants.h"
 
 InterfaceBuilder::InterfaceBuilder(UI_manager& uiRef, SceneManager& sceneRef)
     : ui(uiRef), scene(sceneRef) {
@@ -11,33 +12,33 @@ void InterfaceBuilder::construir() {
 }
 
 void InterfaceBuilder::instanciarComponentes() {
-    btnImg = new Botao(15, 635, 180, 50, "Inserir Imagem", "Inserir Imagem");
-    btnRet = new Botao(220, 635, 270, 50, "Desenhar Retangulo: OFF", "Desenhar Retangulo: ON");
-    slider = new Slider(720, 650, 210);
-    chk = new Checkbox(650, 635, "Checkbox");
+    botaoImagem = new Botao(BotaoImagem::X, BotaoImagem::Y, BotaoImagem::LARGURA, BotaoImagem::ALTURA, "Inserir Imagem", "Inserir Imagem");
+    botaoRetangulo = new Botao(BotaoRetangulo::X, BotaoRetangulo::Y, BotaoRetangulo::LARGURA, BotaoRetangulo::ALTURA, "Desenhar Retangulo: OFF", "Desenhar Retangulo: ON");
+    botaoSlider = new Slider(SliderPadrao::X, SliderPadrao::Y, SliderPadrao::LARGURA);
+    botaoCheckbox = new Checkbox(CheckboxPadrao::X, CheckboxPadrao::Y, "Checkbox");
 }
 
 void InterfaceBuilder::registrarComponentes() {
-    ui.adicionarComponente(btnImg);
-    ui.adicionarComponente(btnRet);
-    ui.adicionarComponente(slider);
-    ui.adicionarComponente(chk);
+    ui.adicionarComponente(botaoImagem);
+    ui.adicionarComponente(botaoRetangulo);
+    ui.adicionarComponente(botaoSlider);
+    ui.adicionarComponente(botaoCheckbox);
 }
 
 void InterfaceBuilder::configurarEventos() {
 
     // O Botão de Imagem agora atua como um "Invocador"
-    btnImg->setOnClick([this]() {
+    botaoImagem->setOnClick([this]() {
         // Manda o Gerente fabricar a imagem e colocar na cena
         this->scene.criarNovaImagem(".\\images\\img1_256x256.bmp", 200.0f, 200.0f);
 
         // Desliga o botão para que o próximo clique insira outra imagem
-        this->btnImg->ativo = false;
+        this->botaoImagem->ativo = false;
         });
 
     // O Botão do Retângulo altera a ferramenta do mouse
-    btnRet->setOnClick([this]() {
-        if (this->btnRet->ativo) {
+    botaoRetangulo->setOnClick([this]() {
+        if (this->botaoRetangulo->ativo) {
             this->scene.setModo(MODO_CRIAR_RETANGULO);
         }
         else {

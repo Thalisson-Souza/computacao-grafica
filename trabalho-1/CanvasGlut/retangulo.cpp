@@ -18,12 +18,12 @@ void Retangulo::render() {
 	if (!ativo && !desenhando && x1 == -1) return;
 	
 	if(desenhando){
-		CV::color(1.0f, 0.0f, 0.0f);
+		CV::color(Cores::RETANGULO_DESENHANDO_R, Cores::RETANGULO_DESENHANDO_G, Cores::RETANGULO_DESENHANDO_B);
 	}
 	else {
-		CV::color(0.86f, 0.92f, 0.99f); // cor do contorno
+		CV::color(Cores::BORDA_R, Cores::BORDA_G, Cores::BORDA_B); // cor do contorno
 	}
-		CV::rect(x1, y1, x2, y2);   // contorno
+	CV::rect(x1, y1, x2, y2);   // contorno
 }
 
 

@@ -7,32 +7,32 @@ Slider::Slider(int _x, int _y, int _largura) {
     x = _x;
     y = _y;
     largura = _largura;
-    valor = VALOR_INICIAL; // começa no meio
+    valor = SliderPadrao::VALOR_INICIAL; // começa no meio
     arrastando = false;
 }
 
 void Slider::desenha() {
-    CV::color(0.23f, 0.51f, 0.96f); // cor da barra do slider
-    CV::rectFill(x, y, x + largura, y + ALTURA_BARRA);
+    CV::color(Cores::BOTAO_R, Cores::BOTAO_G, Cores::BOTAO_B); // cor da barra do slider
+    CV::rectFill(x, y, x + largura, y + SliderPadrao::ALTURA_BARRA);
 
     int posicaoX = x + valor * largura;
 
-	CV::color(0.86f, 0.92f, 0.99f); // cor da bolinha do slider
-    CV::circleFill(posicaoX, y + OFFSET_Y_BOTAO, RAIO_BOTAO, SEGMENTOS_CIRCULO);
+    CV::color(Cores::BORDA_R, Cores::BORDA_G, Cores::BORDA_B); // cor da bolinha do slider
+    CV::circleFill(posicaoX, y + SliderPadrao::OFFSET_Y_BOTAO, SliderPadrao::RAIO_BOTAO, SliderPadrao::SEGMENTOS_CIRCULO);
 
-    int valorPorcentagem = (int)(valor * 100.0f);
+    int valorPorcentagem = (int)(valor * SliderPadrao::PERCENTUAL_MAXIMO);
 
     char texto[30];
     sprintf_s(texto, "%d%%", valorPorcentagem);
 
-	CV::color(0.86f, 0.92f, 0.99f); // cor do texto do slider
-    CV::text(x + largura + 20, y, texto);
+    CV::color(Cores::BORDA_R, Cores::BORDA_G, Cores::BORDA_B); // cor do texto do slider
+    CV::text(x + largura + SliderPadrao::OFFSET_X_TEXTO, y, texto);
 }
 
 
 bool Slider::clicouSlider(int mouseX, int mouseY) {
     return (mouseX >= x && mouseX <= x + largura &&
-        mouseY >= y - MARGEM_CLIQUE_Y && mouseY <= y + MARGEM_CLIQUE_Y);
+        mouseY >= y - SliderPadrao::MARGEM_CLIQUE_Y && mouseY <= y + SliderPadrao::MARGEM_CLIQUE_Y);
 }
 
 void Slider::atualizar(int mouseX) {

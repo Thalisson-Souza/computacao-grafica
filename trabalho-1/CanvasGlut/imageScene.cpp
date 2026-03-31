@@ -1,5 +1,6 @@
 #include "ImageScene.h"
 
+
 Image_scene::Image_scene(const char* caminho, float startX, float startY) {
     imagem = new Bmp(caminho);
     imagem->convertBGRtoRGB(); // carrega e converte a imagem

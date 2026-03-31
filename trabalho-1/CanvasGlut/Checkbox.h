@@ -4,6 +4,7 @@
 #define CHECKBOX_H
 
 #include "UI_component.h"
+#include "Constants.h"
 
 class Checkbox : public UI_Component{
 public:

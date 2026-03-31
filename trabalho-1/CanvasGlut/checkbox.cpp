@@ -6,23 +6,23 @@
 Checkbox::Checkbox(int _x, int _y, const char* _texto) {
     x = _x;
     y = _y;
-    tamanho = 40; 
+    tamanho = CheckboxPadrao::TAMANHO; 
     texto = _texto;
     marcado = false; 
 }
 
 void Checkbox::desenha() {
-    CV::color(0.23f, 0.51f, 0.96f); // Cor da borda
+    CV::color(Cores::BOTAO_R, Cores::BOTAO_G, Cores::BOTAO_B); // Cor da borda
     CV::rect(x, y, x + tamanho, y + tamanho);
 
     if (marcado) { // se tiver marcado desenha o check.
-        CV::color(0.86f, 0.92f, 0.99f); // cor a ser pintado
-        CV::rectFill(x + 3, y + 3, x + tamanho - 3, y + tamanho - 3);
+        CV::color(Cores::BORDA_R, Cores::BORDA_G, Cores::BORDA_B); // cor a ser pintado
+        CV::rectFill(x + CheckboxPadrao::PREENCHIMENTO, y + CheckboxPadrao::PREENCHIMENTO, x + tamanho -CheckboxPadrao::PREENCHIMENTO, y + tamanho - CheckboxPadrao::PREENCHIMENTO);
     }
 
     // escreve ao lado do checkbox
-    CV::color(0.86f, 0.92f, 0.99f); // cor do texto 
-    CV::text(x - 10, y + 50, texto);
+    CV::color(Cores::BORDA_R, Cores::BORDA_G, Cores::BORDA_B); // cor do texto 
+    CV::text(x + Texto::DESLOCAMENTO_X_CHECKBOX, y + Texto::DESLOCAMENTO_Y_CHECKBOX, texto);
 }
 
 bool Checkbox::colidiu(int mouseX, int mouseY) {

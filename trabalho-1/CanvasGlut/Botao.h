@@ -7,6 +7,7 @@
 #include <stdio.h> 
 #include <functional>
 #include "UI_component.h"
+#include "Constants.h"
 
 class Botao : public UI_Component{
 private:

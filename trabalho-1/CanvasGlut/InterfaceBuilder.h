@@ -14,10 +14,10 @@ private:
     UI_manager& ui;
     SceneManager& scene;
 
-    Botao* btnImg = nullptr;
-    Botao* btnRet = nullptr;
-    Slider* slider = nullptr;
-    Checkbox* chk = nullptr;
+    Botao* botaoImagem = nullptr;
+    Botao* botaoRetangulo = nullptr;
+    Slider* botaoSlider = nullptr;
+    Checkbox* botaoCheckbox = nullptr;
 
     void instanciarComponentes();
     void registrarComponentes();
