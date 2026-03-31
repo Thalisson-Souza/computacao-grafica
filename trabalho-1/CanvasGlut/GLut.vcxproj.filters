@@ -43,6 +43,12 @@
     <Filter Include="include\utils">
       <UniqueIdentifier>{f258862f-ae78-4bc3-8d10-f48b956b8f25}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\builder">
+      <UniqueIdentifier>{e9b53e80-6819-4b4f-85c4-2e320a9720c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\builder">
+      <UniqueIdentifier>{3045152a-c82b-4398-84b1-a00f5d9daa28}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -74,6 +80,9 @@
     </ClCompile>
     <ClCompile Include="imageScene.cpp">
       <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="InterfaceBuilder.cpp">
+      <Filter>src\builder</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -112,6 +121,9 @@
     </ClInclude>
     <ClInclude Include="Botao.h">
       <Filter>include\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="InterfaceBuilder.h">
+      <Filter>include\builder</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

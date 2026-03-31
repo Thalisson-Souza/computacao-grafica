@@ -8,6 +8,12 @@ Image_scene::Image_scene(const char* caminho, float startX, float startY) {
     ativo = false; 
 }
 
+Image_scene::~Image_scene() {
+    if (imagem != NULL) {
+        delete imagem;
+    }
+}
+
 void Image_scene::render() {
     if (!ativo || imagem == NULL) return; // desenha se estiver ativa
 

@@ -23,6 +23,8 @@
 #include "UI_manager.h"
 #include "SceneManager.h"
 
+#include "InterfaceBuilder.h"
+
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:4996)
 
@@ -49,17 +51,8 @@ int BOTAO_RET_LARGURA = 270;
 int BOTAO_RET_ALTURA = 50;
 
 
-Slider* meuSlider;
-Botao* botaoImagem;
-Checkbox* minhaCheckbox;
-Botao* botaoRetangulo;
-
-
 UI_manager ui_manager;
 SceneManager scene_manager;
-
-Image_scene* minhaImagem;
-
 
 void desenhaFundoTela() {
 	// desenho de fundo da interface, cor azul escura
@@ -81,8 +74,6 @@ void render()
 	desenhaFundoTela();
 	desenhaFundoControles();
 
-	CV::color(0.290f, 0.333f, 0.407f);
-	
 	ui_manager.desenharTodos();
 	scene_manager.renderizarTodasCenas();
 
@@ -91,7 +82,7 @@ void render()
 
 //funcao chamada toda vez que uma tecla for pressionada.
 void keyboard(int key){
-   printf("\nTecla: %d" , key);
+	//printf("\nTecla: %d", key);
    if( key < 200 ){
       opcao = key;
    }
@@ -106,7 +97,7 @@ void keyboard(int key){
 
 //funcao chamada toda vez que uma tecla for liberada
 void keyboardUp(int key){
-   printf("\nLiberou: %d" , key);
+   //printf("\nLiberou: %d" , key);
 }
 
 //funcao para tratamento de mouse: cliques, movimentos e arrastos
@@ -114,7 +105,7 @@ void mouse(int button, int state, int wheel, int direction, int x, int y){
    mouseX = x; //guarda as coordenadas do mouse para exibir dentro da render()
    mouseY = y;
 
-   printf("\nmouse %d %d %d %d %d %d", button, state, wheel, direction,  x, y);
+   //printf("\nmouse %d %d %d %d %d %d", button, state, wheel, direction,  x, y);
 
    // componentes processam seus próprios mouses cliques
    ui_manager.tratarMouse(button, state, x, y);
@@ -126,34 +117,9 @@ void mouse(int button, int state, int wheel, int direction, int x, int y){
 int main(void) {
    CV::init(&screenWidth, &screenHeight, "Thalisson Souza - GUI");
 
-   // instancia a UI
-   botaoImagem = new Botao(BOTAO_IMG_X, BOTAO_IMG_Y, BOTAO_IMG_LARGURA, BOTAO_IMG_ALTURA, "Mostrar Imagem", "Ocultar Imagem");
-   botaoRetangulo = new Botao(BOTAO_RET_X, BOTAO_RET_Y, BOTAO_RET_LARGURA, BOTAO_RET_ALTURA, "desenhar retangulo: OFF", "desenhar retangulo: ON");
-   meuSlider = new Slider(720, 650, 210);
-   minhaCheckbox = new Checkbox(650, 635, "Checkbox");
+   InterfaceBuilder builder(ui_manager, scene_manager);
+   builder.construir();
 
-   ui_manager.adicionarComponente(botaoImagem);
-   ui_manager.adicionarComponente(botaoRetangulo);
-   ui_manager.adicionarComponente(meuSlider);
-   ui_manager.adicionarComponente(minhaCheckbox);
-
-   botaoImagem->setOnClick([&]() {
-	   minhaImagem->setAtivo(botaoImagem->ativo);
-	   });
-
-   botaoRetangulo->setOnClick([&]() {
-	   if (botaoRetangulo->ativo) {
-		   scene_manager.setModo(MODO_CRIAR_RETANGULO); // Liga a ferramenta de desenhar
-	   }
-	   else {
-		   scene_manager.setModo(MODO_SELECAO);   // Volta para a seta normal (arrastar/excluir)
-	   }
-	   });
-
-   // instancia a cena
-   minhaImagem = new Image_scene(".\\images\\img4.bmp", 200.0f, 200.0f);
-
-   scene_manager.adicionarObjeto(minhaImagem);
 
    CV::run();
 }

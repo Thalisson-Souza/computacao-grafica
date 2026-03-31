@@ -36,6 +36,7 @@ public:
 
 	void tratarMouseEmTodasCenas(int button, int state, int mouseX, int mouseY);
 
+	void criarNovaImagem(const char* caminho, float x, float y);
 
 private:
 	Drawable* encontrarObjetoEmCima(int mouseX, int mouseY);

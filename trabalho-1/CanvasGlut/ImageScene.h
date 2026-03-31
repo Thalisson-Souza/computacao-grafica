@@ -22,6 +22,7 @@ public:
     bool ativo;
     
     Image_scene(const char* caminho, float startX, float startY);
+    virtual ~Image_scene();
 
     // mwtodos da interface
     void render() override;
