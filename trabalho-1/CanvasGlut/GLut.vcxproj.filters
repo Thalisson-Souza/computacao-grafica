@@ -125,5 +125,11 @@
     <ClInclude Include="InterfaceBuilder.h">
       <Filter>include\builder</Filter>
     </ClInclude>
+    <ClInclude Include="Constants.h">
+      <Filter>include</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
   </ItemGroup>
 </Project>
