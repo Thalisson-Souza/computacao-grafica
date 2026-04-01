@@ -32,8 +32,7 @@ void InterfaceBuilder::configurarEventos() {
 
     // O Botão de Imagem agora atua como um "Invocador"
     botaoImagem->setOnClick([this]() {
-        // Manda o Gerente fabricar a imagem e colocar na cena
-        this->scene.criarNovaImagem(".\\images\\img4.bmp", 200.0f, 200.0f);
+        this->scene.criarNovaImagem(".\\images\\pedroEsponja.bmp", 200.0f, 200.0f);
 
         // Desliga o botão para que o próximo clique insira outra imagem
         this->botaoImagem->ativo = false;
@@ -65,5 +64,13 @@ void InterfaceBuilder::configurarEventos() {
     botaoCheckbox->setOnChange([this](bool marcado) {
         float brilhoAtual = this->botaoSlider->valor * 2.0f;
         this->scene.aplicarEfeitosImagens(brilhoAtual, marcado);
+        });
+
+    botaoRotacionarImagem->setOnClick([this]() {
+        // Invoca o método público criado na SceneManager para rotacionar
+        this->scene.rotacionarObjetoSelecionado();
+
+        // Volta o botão para false (desligado) caso seja apenas um clique de ação
+        //is->botaoRotacionarImagem->ativo = false;
         });
 }

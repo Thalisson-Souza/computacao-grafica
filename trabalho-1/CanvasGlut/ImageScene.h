@@ -21,6 +21,10 @@ private:
 
     float brilho;
     bool tomDeCinza;
+    int orientacao;
+
+    float getLarguraAtual();
+    float getAlturaAtual();
 public:
     bool ativo;
     
@@ -29,7 +33,7 @@ public:
 
     // metodos da interface
     void render() override;
-    bool isInside(int mx, int my) override;
+    bool isInside(int mouseX, int mouseY) override;
 
     void mover(float dX, float dY) override;
 
@@ -37,6 +41,9 @@ public:
 
     void setBrilho(float novoBrilho) { brilho = novoBrilho; }
     void setTomDeCinza(bool estado) { tomDeCinza = estado; }
+
+    void rotacionar90graus();
+    
 };
 
 #endif

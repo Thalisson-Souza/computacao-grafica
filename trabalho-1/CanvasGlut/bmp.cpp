@@ -60,7 +60,7 @@ void Bmp::convertBGRtoRGB()
     }
 }
 
-void Bmp::render(float multiplicadorBrilho, bool tonsDeCinza)
+void Bmp::render(float multiplicadorBrilho, bool tonsDeCinza, int rotacao)
 {
     if (data == NULL) return;
 
@@ -87,20 +87,19 @@ void Bmp::render(float multiplicadorBrilho, bool tonsDeCinza)
             
 
             // efeito do Checkbox (tons de cinza) BÔNUS!
-            if (tonsDeCinza) {
-                float cinza = (r * 0.299f) + (g * 0.587f) + (b * 0.114f);
-                r = cinza;
-                g = cinza;
-                b = cinza;
-            }
+			if (tonsDeCinza) aplicarTonsDeCinza(r, g, b);   
+            
+            CV::color(r, g, b);
 
 			// limites das cores (entre 0 e 1)
             if (r > 1.0f) r = 1.0f;
             if (g > 1.0f) g = 1.0f;
             if (b > 1.0f) b = 1.0f;
 
-            CV::color(r, g, b);
-            CV::point(x, y);
+            float xDestino, yDestino;
+            calcularCoordenadaRotacao(x, y, xDestino, yDestino, rotacao);
+
+            CV::point(xDestino, yDestino);
         }
     }
 }
@@ -191,4 +190,41 @@ void Bmp::load(const char* fileName)
     fread(data, sizeof(unsigned char), imagesize, fp);
 
     fclose(fp);
+}
+
+
+
+// novas funções
+
+void Bmp::aplicarBrilho(float& r, float& g, float& b, float multiplicadorBrilho) {
+    r *= multiplicadorBrilho;
+    g *= multiplicadorBrilho;
+    b *= multiplicadorBrilho;
+}
+
+
+void Bmp::aplicarTonsDeCinza(float& r, float& g, float& b) {
+    float cinza = (r * 0.299f) + (g * 0.587f) + (b * 0.114f);
+    r = cinza;
+    g = cinza;
+    b = cinza;
+}
+
+void Bmp::calcularCoordenadaRotacao(int xOriginal, int yOriginal, float& xDestino, float& yDestino, int rotacao) {
+    if (rotacao == 0) {
+        xDestino = xOriginal;
+        yDestino = yOriginal;
+    }
+    else if (rotacao == 1) { // 90 graus
+        xDestino = height - 1 - yOriginal;
+        yDestino = xOriginal;
+    }
+    else if (rotacao == 2) { // 180 graus
+        xDestino = width - 1 - xOriginal;
+        yDestino = height - 1 - yOriginal;
+    }
+    else if (rotacao == 3) { // 270 graus
+        xDestino = yOriginal;
+        yDestino = width - 1 - xOriginal;
+    }
 }

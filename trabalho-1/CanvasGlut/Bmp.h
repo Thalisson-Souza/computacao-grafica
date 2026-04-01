@@ -53,12 +53,19 @@ private:
 
 	void load(const char* fileName);
 
+	void aplicarBrilho(float& r, float& g, float& b, float multiplicadorBrilho);
+	void aplicarTonsDeCinza(float& r, float& g, float& b);
+
+	void calcularCoordenadaRotacao(int xOriginal, int yOriginal, float& xDestino, float& yDestino, int rotacao);
+
 public:
 	Bmp(const char* fileName);
 	uchar* getImage();
 	int    getWidth(void);
 	int    getHeight(void);
 	void   convertBGRtoRGB(void);
-	void render(float multiplicadorBrilho = 1.0f, bool tonsDeCinza = false);
+	void render(float multiplicadorBrilho = 1.0f, bool tonsDeCinza = false, int rotacao = 0);
+
+	void rotacionar90();
 };
 #endif

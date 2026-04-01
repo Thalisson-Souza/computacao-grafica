@@ -50,6 +50,8 @@ public:
 	bool getFiltroCinza() const { return estadoCinza; }
 	float getNivelBrilho() const { return nivelBrilho; }
 
+	void rotacionarObjetoSelecionado();
+
 private:
 	Drawable* encontrarObjetoEmCima(int mouseX, int mouseY);
 

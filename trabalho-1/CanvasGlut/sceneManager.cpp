@@ -121,4 +121,12 @@ void SceneManager::removerObjetoSelecionado(int mouseX, int mouseY) {
     }
 }
 
-    
+void SceneManager::rotacionarObjetoSelecionado() {
+    for (int i = (int)objetosCena.size() - 1; i >= 0; i--) {
+        Image_scene* img = dynamic_cast<Image_scene*>(objetosCena[i]);
+        if (img != nullptr) {
+            img->rotacionar90graus();
+            break;
+        }
+    }
+}
