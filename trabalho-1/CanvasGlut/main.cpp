@@ -3,21 +3,45 @@
 	TRABALHO 1 - Computação Gráfica - 2026.1
 	Thalisson Souza
 
-	ITENS IMPLEMENTADOS:
-	- [Obrigatório] Estruturação com lógica orientada a objetos (uso de UI_manager e SceneManager)
-	- [Obrigatório] Componentes solicitados: 2 Botões, 1 Slider (controla a opacidade/brilho), 1 Checkbox (exibe contornos)
-	- [Obrigatório] Retângulos: Permite arrastar para desenhar e mover posteriormente.
-	- [Obrigatório] Imagem BMP: Carregamento do arquivo .bmp e movimentação com o mouse.
-	- [Extra] (Insira aqui caso tenha feito algo além do exigido)
+	ITENS OBRIGATÓRIOS IMPLEMENTADOS:
+	1. botôes: inserir imagem, desenhar retângulo (liga/desliga modo desenho de retângulos), girar imagem
+	2. slider: controla o brilho da imagem
+	3. checkbock: coloca tons de cinza na imagem
 
+	COMPONENTES: obs: os objetos podem removidos com botão direito do mouse.
+	retângulos: 
+		1. modo desenho: clicar e arrastar para desenhar um retângulo de tamanho a sua escolha.
+		2. movimentação: deve desativar modo desenho ("Desenhar retângulo: OFF"), clique em um para selecionar e arraste para mover. obs: só é possível mover retangulo se o modo desenho estiver desligado
+	imagem:
+		1. carregar imagem
+		2. girar imagem em 90 graus
+		3. mover imagem ao clicar com mouse
 
-	INSTRUÇÕES DE USO:
-	- Botão Esquerdo do Mouse: 
-		- Na guia de controles superior: interage com os botões, arrasta slider, clica checkbox, entra modo desenho de retangulos.
+	ITEMS BÔNUS IMPLEMENTADOS:
+	1. tons de Cinza: ao clicar no checkbox a imagem fica com tons de cinza.
+	2. Rotação em 90 graus: ao clicar no botão a imagem gira 90 graus.
+	3. Sistema de gerenciamento de GUI elaborado: arquitetura POO com separação de responsabilidade, UI_manager responsável por gerenciar componentes da interface, 
+													SceneManager gerencia objetos das cenas e interações, delegação de eventos e polimorfismo (classes/inferfaces)
+		 
+	INSTRUÇÕES DE USO DO PROGRAMA:
+	1. Interface de controle superior:
+		- Clique do botão esquerdo: para clicar botões (inserir imagem, ativar modo desenho de retângulo, girar imagem), arrastar slider e marcar checkbox
+	2. Inserir imagem:
+		- clicar no botão para carregar imagem .BMP
+	3. Modo desenho de retângulos:
+		- clicar no botão para deixar "Desenhar retângulo: ON", clique e arraste para fazer os desenhos
+	4. Girar imagem:
+		- clicar no botão para girar a imagem em 90 graus
+	5. Controlar brilho:
+		- arrastar o slider para aumentar ou diminuir o brilho da imagem
+	6. Ativar/desativar tons de cinza:
+		- ativar/desativar efeito tons de cinza nas imagens pelo checkbox
+	7. Selecionar e mover objetos:
+		- mover retângulos: deve desativar modo desenho, para mover clique e arraste
+		- mover imagem: clique e arraste para mover a imagem
+	8. Remover objetos:
+		- clique com o botão direito do mouse em cima de um retângulo ou imagem para apagar
 
-	- No modo desenho de retângulos: clicar e arrastar para desenhar um retângulo de tamanho a sua escolha.
-	- Mover retângulos: deve desativar modo desenho ("Desenhar retângulo: OFF"), clicar em um para selecionar e arrasta para mover.
-	- Mover imagems: clicar e arrastar para mover a imagem pela tela.
 */
 
 

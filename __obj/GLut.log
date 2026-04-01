@@ -1,0 +1,28 @@
+﻿  bmp.cpp
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\bmp.cpp(94,26): warning C4244: 'argumento': conversão de 'int' para 'float', possível perda de dados
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\bmp.cpp(94,23): warning C4244: 'argumento': conversão de 'int' para 'float', possível perda de dados
+  botao.cpp
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\botao.cpp(24,16): warning C4244: 'inicializando': conversão de 'float' para 'int', possível perda de dados
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\botao.cpp(25,16): warning C4244: 'inicializando': conversão de 'float' para 'int', possível perda de dados
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\botao.cpp(27,26): warning C4244: 'argumento': conversão de 'int' para 'float', possível perda de dados
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\botao.cpp(27,18): warning C4244: 'argumento': conversão de 'int' para 'float', possível perda de dados
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\botao.cpp(30,26): warning C4244: 'argumento': conversão de 'int' para 'float', possível perda de dados
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\botao.cpp(30,18): warning C4244: 'argumento': conversão de 'int' para 'float', possível perda de dados
+  checkbox.cpp
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\checkbox.cpp(23,17): warning C4244: 'inicializando': conversão de 'float' para 'int', possível perda de dados
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\checkbox.cpp(27,14): warning C4244: 'argumento': conversão de 'int' para 'float', possível perda de dados
+  gl_canvas2d.cpp
+  imageScene.cpp
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\imageScene.cpp(40,50): warning C4244: '=': conversão de 'int' para 'float', possível perda de dados
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\imageScene.cpp(41,85): warning C4244: '=': conversão de 'int' para 'float', possível perda de dados
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\imageScene.cpp(42,52): warning C4244: '=': conversão de 'int' para 'float', possível perda de dados
+C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\trabalho-1\CanvasGlut\imageScene.cpp(43,88): warning C4244: '=': conversão de 'int' para 'float', possível perda de dados
+  InterfaceBuilder.cpp
+  main.cpp
+  retangulo.cpp
+  sceneManager.cpp
+  slider.cpp
+  ui_manager.cpp
+  Gerando Código...
+  GLut.vcxproj -> C:\Users\Thalisson Souza\Documents\Faculdade\Computação Gráfica\computacao-grafica\__bin\CanvasGlut.exe
+          1 arquivo(s) copiado(s).
