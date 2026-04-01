@@ -13,6 +13,7 @@ private:
 	
 	bool ativo = false; 
 
+
 public:
 	Retangulo(float xInicial, float yInicial);
 	
@@ -33,6 +34,35 @@ public:
 	bool estaDesenhando() const {
 		return desenhando;
 	}
+
+	float getMinX() const {
+		if (x1 < x2) return x1;
+		return x2;
+	}
+
+	float getMaxX() const {
+		if (x1 > x2) return x1;
+		return x2;
+	}
+
+	float getMinY() const {
+		if (y1 < y2) return y1;
+		return y2;
+	}
+
+	float getMaxY() const {
+		if (y1 > y2) return y1;
+		return y2;
+	}
+
+	float getLargura() const {
+		return getMaxX() - getMinX();
+	}
+
+	float getAltura() const {
+		return getMaxY() - getMinY();
+	}
+
 };
 
 

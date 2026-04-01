@@ -13,7 +13,6 @@ Retangulo::Retangulo(float xInicial, float yInicial) {
 	this->ativo = true;
 }
 
-
 void Retangulo::render() {
 	if (!ativo && !desenhando && x1 == -1) return;
 	
@@ -27,16 +26,13 @@ void Retangulo::render() {
 }
 
 
+
+
 bool Retangulo::isInside(int mouseX, int mouseY) { // implementar ainda
 	if (desenhando) return false;
 
-	float minX = (x1 < x2) ? x1 : x2;
-	float maxX = (x1 > x2) ? x1 : x2;
-	float minY = (y1 < y2) ? y1 : y2;
-	float maxY = (y1 > y2) ? y1 : y2;
-
-	return (mouseX >= minX && mouseX <= maxX &&
-		mouseY >= minY && mouseY <= maxY);
+	return (mouseX >= getMinX() && mouseX <= getMaxX() &&
+		mouseY >= getMinY() && mouseY <= getMaxY());
 }
 
 void Retangulo::mover(float dX, float dY) {
@@ -44,6 +40,29 @@ void Retangulo::mover(float dX, float dY) {
 	y1 += dY;
 	x2 += dX;
 	y2 += dY;
+
+	float margemBordaEsq = Cena::LIMITE_ESQUERDA + 1.0f;
+	if (getMinX() < Cena::LIMITE_ESQUERDA + margemBordaEsq) {
+		float correcao = (Cena::LIMITE_ESQUERDA + margemBordaEsq) - getMinX();
+		x1 += correcao;
+		x2 += correcao;
+	}
+	else if (getMaxX() > Cena::LIMITE_DIREITA) {
+		float correcao = Cena::LIMITE_DIREITA - getMaxX();
+		x1 += correcao;
+		x2 += correcao;
+	}
+
+	if (getMinY() < Cena::LIMITE_BAIXO) {
+		float correcao = Cena::LIMITE_BAIXO - getMinY();
+		y1 += correcao;
+		y2 += correcao;
+	}
+	else if (getMaxY() > Cena::LIMITE_CIMA) {
+		float correcao = Cena::LIMITE_CIMA - getMaxY();
+		y1 += correcao;
+		y2 += correcao;
+	}
 }
 
 void Retangulo::atualizarFim(float mouseX, float mouseY) {
